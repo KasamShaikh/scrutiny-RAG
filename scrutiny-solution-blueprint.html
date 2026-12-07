@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Scrutiny: Azure AI Search integration, reusable validation architecture, policy RAG and Document Intelligence.">
+  <title>Scrutiny | Azure AI Search &amp; AI integration</title>
+  <style>
+    :root{--wine:#861343;--deep:#430c28;--gold:#bf9446;--gold-light:#e4c28a;--ink:#2c2530;--muted:#756877;--line:#e7dfe5;--wash:#f7f3f6;--green:#287958;--mono:"Cascadia Code",Consolas,monospace;--sans:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 30% 0,#452036,#1e1721 70%);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--wine);text-underline-offset:4px}button:focus-visible,a:focus-visible,.frame:focus-visible{outline:3px solid var(--gold);outline-offset:4px}h1,h2,h3,h4,p,ol,ul{margin:0}.app-header{position:fixed;inset:0 28px auto;height:65px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#f6eaf2;z-index:10}.app-brand{display:flex;align-items:center;gap:14px}.app-brand strong{font-size:23px;letter-spacing:-.7px}.app-description{font-size:12px;color:#c7afc1;padding-left:17px;border-left:1px solid #ffffff25}.draft-badge{font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--gold-light);border:1px solid #d5ad6a66;border-radius:6px;padding:7px 10px}.stage{position:fixed;inset:72px 28px 91px}.frame{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden;--scale:1}.frame.active{opacity:1;visibility:visible}.paper{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center;background:#fffdfb;padding:61px 70px 67px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 70px #00000055}.paper.dark{background:linear-gradient(120deg,#430c28,#65123b 72%,#7b2447);color:#fff7fc}.slide-head{flex:none;margin-bottom:29px}.eyebrow{font-size:14px;letter-spacing:2px;font-weight:750;color:var(--wine);margin-bottom:13px}.dark .eyebrow{color:var(--gold-light)}h1{font-size:84px;line-height:1.07;letter-spacing:-3px}h2{font-size:58px;line-height:1.12;letter-spacing:-1.8px;font-weight:720}h1 span,h2 em{color:var(--wine)}h2 em{font-style:normal}.dark h1 span{color:var(--gold-light)}.subtitle{font-size:22px;line-height:1.45;color:var(--muted);max-width:1390px;margin-top:16px}.slide-content{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px}.grid{display:grid;gap:22px;min-width:0}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:1px solid var(--line);border-radius:16px;padding:28px;background:#fff}.card.soft{background:var(--wash)}.card.gold{background:#fffaee;border-color:#e7d7b4}.card h3{font-size:29px;line-height:1.22;letter-spacing:-.6px}.card p,.card li{font-size:21px;line-height:1.48;color:var(--muted);margin-top:14px}.card ul{padding-left:22px}.tag{display:inline-block;font-size:12px;font-weight:750;letter-spacing:.8px;border-radius:5px;padding:7px 10px;line-height:1.2;white-space:nowrap}.tag.live{color:var(--green);background:#e8f4ec}.tag.next{color:#8e671a;background:#fbefd2}.tag.neutral{color:#7b6175;background:#f1e9ef}.card .tag{margin-bottom:19px}.step{display:grid;place-items:center;width:42px;height:42px;background:var(--wine);color:#fff;border-radius:12px;font:700 19px var(--mono);margin-bottom:21px}.takeaway{padding:21px 25px;border:1px solid #e8d7b4;border-left:5px solid var(--gold);background:#fffaed;border-radius:9px;font-size:22px;line-height:1.42;color:#644f2c}.takeaway strong{color:var(--wine)}.small{font-size:17px;line-height:1.5;color:var(--muted)}.footnote{font-size:17px;line-height:1.45;color:var(--muted)}.slide-footer{position:absolute;inset:auto 70px 25px;display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:13px;color:#96808f;font-size:11px;font-weight:650;letter-spacing:1px}.dark .slide-footer{border-color:#ffffff30;color:#e3c9d8}.page-index{font-family:var(--mono)}code{font-family:var(--mono);font-size:.87em;overflow-wrap:anywhere}pre{margin:0;background:#f7f2f6;border:1px solid var(--line);border-radius:13px;padding:23px 26px;white-space:pre-wrap;overflow-wrap:anywhere;font:19px/1.53 var(--mono);color:#642c4e}.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;flex:1}.hero-intro{font-size:27px;line-height:1.5;color:#efdce7;margin-top:27px;max-width:735px}.hero-pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero-pills span{font-size:14px;border:1px solid #ffffff45;border-radius:25px;padding:9px 14px;color:#efdae5}.hero-panel{display:grid;gap:18px}.hero-panel>div{border:1px solid #ffffff30;border-radius:15px;background:#ffffff0b;padding:27px}.hero-panel h3{font-size:29px;margin-top:13px}.hero-panel p{font-size:21px;line-height:1.5;color:#ecd3e0;margin-top:12px}.hero-panel .tag{margin:0}.hero-panel .tag.live{background:#def1e4;color:#246548}.hero-panel .tag.next{background:#f8e6bf;color:#7e5a19}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:6px 0}.flow>div{position:relative;padding:26px 22px;background:#f8f2f6;border:1px solid #e9d8e3;border-radius:14px;min-height:150px}.flow>div:not(:last-child)::after{content:"\2192";position:absolute;right:-24px;top:52px;font-size:27px;color:var(--gold)}.flow h3{font-size:25px;line-height:1.25;color:var(--wine)}.flow p{font-size:19px;line-height:1.5;color:var(--muted);margin-top:12px}.flow .core{background:var(--wine);border-color:var(--wine)}.flow .core h3,.flow .core p{color:#fff4fb}.feature-list{list-style:none;padding:0;display:grid;gap:13px;margin-top:17px}.feature-list li{font-size:20px;line-height:1.45;padding-left:22px;position:relative;color:var(--muted)}.feature-list li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;background:var(--gold);border-radius:50%}.split{display:grid;grid-template-columns:1.12fr 1fr;gap:26px;min-height:0}.split>*{min-width:0}.check-table{border:1px solid var(--line);border-radius:13px;overflow:hidden}.check-table table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:21px;text-align:left}.check-table th,.check-table td{padding:20px 24px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}.check-table th{background:var(--wash);font-size:13px;letter-spacing:1px;color:var(--muted)}.check-table tr:last-child td{border-bottom:0}.check-table th:first-child{width:37%}.check-table th:nth-child(2){width:35%}.check-table td:nth-child(2){color:var(--muted)}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:15px}.action{display:inline-block;border:1px solid #d9c7d4;border-radius:9px;padding:13px 20px;font-size:19px;font-weight:650;text-decoration:none}.action.primary{background:var(--wine);border-color:var(--wine);color:#fff}.five-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.five-steps .card{padding:24px 20px}.five-steps h3{font-size:25px}.five-steps p{font-size:19px}.contract{display:grid;gap:18px}.contract-row{border:1px solid var(--line);border-radius:12px;padding:20px 23px}.contract-row h3{font-size:24px;color:var(--wine)}.contract-row p{font-size:20px;line-height:1.45;color:var(--muted);margin-top:9px}.compact h3{font-size:26px}.compact p,.compact li{font-size:20px}.top-progress{position:fixed;inset:0 0 auto;height:3px;background:#ffffff0b;z-index:20}.top-progress span{display:block;height:100%;background:var(--gold-light);width:11.111%}.controls{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px;border:1px solid #ffffff24;background:#261b27f2;color:#f7eef4;box-shadow:0 10px 35px #00000040;border-radius:14px;z-index:15}.controls button{border:0;border-radius:8px;height:41px;min-width:41px;padding:0 11px;color:inherit;background:transparent;font-size:13px;font-weight:600}.controls button:hover:not(:disabled),.controls button[aria-pressed=true]{background:#ffffff14}.controls button:disabled{opacity:.3}.controls .counter{min-width:78px;font-size:14px;font-variant-numeric:tabular-nums}.control-separator{height:23px;width:1px;background:#ffffff24;margin:0 5px}.key-hint{position:fixed;left:28px;bottom:34px;font-size:11px;color:#c7b5c7}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);padding:13px 20px;max-width:calc(100vw - 30px);color:#fff;background:#4b102cf5;border:1px solid var(--gold-light);border-radius:10px;font-size:14px;z-index:30}.toast:empty{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.stage.overview{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px;align-content:start;padding:12px}.stage.overview .frame{position:relative;inset:auto;aspect-ratio:16/9;opacity:1;visibility:visible;border:2px solid transparent;border-radius:9px;overflow:hidden;cursor:pointer}.stage.overview .frame.active{border-color:var(--gold-light)}.stage.overview .frame:hover{border-color:var(--gold-light)}.stage.overview .paper{pointer-events:none;box-shadow:none}.stage.overview .frame::after{content:attr(data-overview-label);position:absolute;left:8px;bottom:8px;color:#fff;background:#2d1426ec;border-radius:5px;padding:5px 8px;font-size:11px;max-width:calc(100% - 16px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+    @media(max-width:1200px){.key-hint{display:none}}@media(max-width:600px){.stage{inset:57px 12px 91px}.app-header{inset-inline:15px;height:48px}.app-description{display:none}.draft-badge{font-size:8px;padding:6px;max-width:110px;text-align:center}.controls{bottom:15px;padding:6px;gap:1px}.controls button{min-width:35px;padding-inline:8px}.controls .counter{min-width:58px;font-size:13px}.controls .button-label{display:none}.control-separator{margin-inline:2px}.stage.overview{padding:6px;gap:18px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+    @media print{@page{size:1600px 900px;margin:0}html,body{width:1600px;height:auto;overflow:visible;background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.app-header,.controls,.top-progress,.key-hint,.toast,.sr-only,noscript{display:none!important}.stage,.stage.overview{position:static;display:block;overflow:visible;width:1600px;height:auto;padding:0;margin:0}.frame,.stage.overview .frame{position:relative;inset:auto;display:block;width:1600px;height:900px;aspect-ratio:auto;visibility:visible!important;opacity:1!important;border:0;border-radius:0;margin:0;overflow:hidden;break-inside:avoid;break-after:page;page-break-after:always}.frame:last-child{break-after:auto;page-break-after:auto}.frame::after{display:none!important}.paper{left:0;top:0;transform:none!important;box-shadow:none}a{color:inherit;text-decoration:none}}
+    .stage.overview{grid-auto-rows:max-content}
+  </style>
+</head>
+<body>
+  <div id="progress" class="top-progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span></span></div>
+  <header class="app-header"><div class="app-brand"><strong>Scrutiny</strong><span class="app-description">Azure AI Search &amp; AI integration</span></div><span class="draft-badge">INTEGRATION BLUEPRINT</span></header>
+  <main id="deck" class="stage" aria-label="Scrutiny integration presentation">
+    <section class="frame active" data-title="Azure AI Search integration">
+      <article class="paper dark" aria-labelledby="title-1">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">AZURE AI SEARCH / EXISTING PYTHON PROTOTYPE</div>
+            <h1 id="title-1">Connect Search.<br>Keep the core.<br><span>Extend with AI.</span></h1>
+            <p class="hero-intro">Serve versioned checklists from Search, execute them through the existing validators, and add policy reasoning and document extraction through clear integration seams.</p>
+            <div class="hero-pills"><span>Existing prototype reused</span><span>Portal-led setup</span><span>Traceable results</span></div>
+          </div>
+          <div class="hero-panel">
+            <div><span class="tag live">REFERENCE LOCAL INTEGRATION</span><h3>Search-backed checklist validation</h3><p>Five checks in v1, six in v2. The public site documents this pattern; the backend and executable rules are shared privately.</p></div>
+            <div><span class="tag next">AI EXTENSIONS TO INTEGRATE</span><h3>Policy RAG + Document Intelligence</h3><p>Approved policy evidence for contextual reasoning; extracted document facts with provenance and confidence.</p></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Checklist retrieval and execution">
+      <article class="paper" aria-labelledby="title-2">
+        <header class="slide-head"><div class="eyebrow">CHECKLIST INTEGRATION</div><h2 id="title-2">Search serves the rules.<br><em>Python evaluates them.</em></h2><p class="subtitle">Keep rule selection, validation logic and contextual policy interpretation as separate responsibilities.</p></header>
+        <div class="slide-content">
+          <div class="flow">
+            <div><h3>Reviewed rule package</h3><p>Structured JSON, original rule IDs, pinned version and applicability.</p></div>
+            <div><h3>Azure AI Search</h3><p>Exact scope/version filters. One indexed record per rule per version.</p></div>
+            <div><h3>Checklist adapter</h3><p>Read every page. Verify IDs, content, ordering and checksums.</p></div>
+            <div class="core"><h3>Existing core</h3><p>Case builder, dispatcher, operators and reference lookups.</p></div>
+          </div>
+          <div class="grid cols-3">
+            <div class="card compact"><h3>Deterministic</h3><p>Compare application and document facts using supported code operators.</p></div>
+            <div class="card compact"><h3>Reference</h3><p>Check allowed combinations against the existing reference master.</p></div>
+            <div class="card compact gold"><h3>Knowledge</h3><p>Use a separate policy retrieval + model path when interpretation is required.</p></div>
+          </div>
+          <div class="takeaway"><strong>Do not use semantic top-k to select mandatory checks.</strong> Search retrieval of executable rules is not, by itself, policy RAG.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Azure portal setup">
+      <article class="paper" aria-labelledby="title-3">
+        <header class="slide-head"><div class="eyebrow">AZURE PORTAL SETUP</div><h2 id="title-3">Create the index.<br><em>Publish, query and verify.</em></h2><p class="subtitle">The accompanying guide includes the exact schema, upload batch, portal queries and local connection steps.</p></header>
+        <div class="slide-content">
+          <div class="grid cols-4">
+            <div class="card"><span class="step">1</span><h3>Select the service</h3><p>Use an approved service and isolated index. Confirm network reachability and ownership.</p></div>
+            <div class="card"><span class="step">2</span><h3>Assign access</h3><p>Publisher: schema + data write roles. Runtime: Search Index Data Reader.</p></div>
+            <div class="card"><span class="step">3</span><h3>Create + upload</h3><p>Use the 16-field schema and eleven-record batch through portal Cloud Shell.</p></div>
+            <div class="card gold"><span class="step">4</span><h3>Verify queries</h3><p>Search explorer JSON view: five v1 records, six v2 records, expected IDs.</p></div>
+          </div>
+          <div class="takeaway"><strong>Portal-led, not a no-code Python connection.</strong> Cloud Shell publishes the reviewed JSON; Search explorer tests retrieval. The local adapter still needs the service endpoint, index and approved identity.</div>
+          <div class="actions"><a class="action primary" href="azure-ai-search-portal-guide.html#service" target="_blank" rel="noopener">Open the step-by-step portal guide</a><span class="small">No admin keys in the browser or source code.</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Python integration point">
+      <article class="paper" aria-labelledby="title-4">
+        <header class="slide-head"><div class="eyebrow">PYTHON CONNECTION</div><h2 id="title-4">Replace rule loading.<br><em>Keep rule execution.</em></h2><p class="subtitle">The working adapter returns the original rule dictionaries after verifying the complete selected package.</p></header>
+        <div class="slide-content">
+          <div class="split">
+            <div>
+              <pre><code>source = AzureChecklistSource(Settings.load())
+try:
+    bundle = source.load("v1")
+finally:
+    source.close()
+
+results = [
+    execute_rule(rule, case_model, reference_data)
+    for rule in bundle.rules
+]</code></pre>
+              <p class="small" style="margin-top:15px">Use the supplied adapter and existing core imports. The guide shows the exact replacement block inside run_validation().</p>
+            </div>
+            <div class="card soft">
+              <h3>Connection contract</h3>
+              <ul class="feature-list"><li>Configure the approved HTTPS endpoint and index.</li><li>Authenticate through the backend's Azure CLI identity for local development.</li><li>Pin application, product, constitution, screen and version.</li><li>Block incomplete, changed or unavailable packages.</li><li>Preserve application, document and reference facts separately.</li></ul>
+            </div>
+          </div>
+          <div class="takeaway">The local rule pack is a <strong>reviewed verification baseline, not a fallback</strong>. A rule change needs a complete reviewed publication; cloud-only edits are rejected.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Live validation demonstration">
+      <article class="paper" aria-labelledby="title-5">
+        <header class="slide-head"><div class="eyebrow">LOCAL VERIFICATION</div><h2 id="title-5">One case.<br><em>Every check explained.</em></h2><p class="subtitle">Reference local scenarios verify Search retrieval and the existing core. This public site hosts documentation, not a running demo or backend.</p></header>
+        <div class="slide-content">
+          <div class="check-table"><table><thead><tr><th>SCENARIO</th><th>EXPECTED OUTCOME</th><th>WHAT IT SHOWS</th></tr></thead><tbody>
+            <tr><td>Aligned case / v1</td><td>5 PASS</td><td>Complete checklist + existing execution</td></tr>
+            <tr><td>Identifier and name mismatch / v1</td><td>3 PASS / 2 FAIL</td><td>Both source values retained</td></tr>
+            <tr><td>Missing evidence / v1</td><td>2 PASS / 3 ERROR</td><td>Missing facts do not become a pass</td></tr>
+            <tr><td>Additional check = FAILED / v2</td><td>5 PASS / 1 FAIL</td><td>Sixth configured rule, same engine</td></tr>
+          </tbody></table></div>
+          <div class="actions"><a class="action primary" href="azure-ai-search-portal-guide.html#verify" target="_blank" rel="noopener">Verify the local integration</a><a class="action" href="index.html">Site overview</a></div>
+          <p class="footnote">Initial Details subset only. Source is the supplied JSON rule pack, not an Excel import. No customer documents were uploaded; OCR, policy RAG and account-opening approval are not demonstrated.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Policy RAG integration">
+      <article class="paper" aria-labelledby="title-6">
+        <header class="slide-head"><div class="eyebrow">POLICY RAG / KNOWLEDGE ENGINE</div><h2 id="title-6">Add source-backed<br><em>policy reasoning.</em></h2><p class="subtitle">Connect one agreed contextual validation through the existing call_rag_service interface. Keep policy content separate from executable checklist records.</p></header>
+        <div class="slide-content">
+          <div class="five-steps">
+            <div class="card"><span class="step">1</span><h3>Approved sources</h3><p>Versioned SOPs, policy and circulars with identifiable source sections.</p></div>
+            <div class="card"><span class="step">2</span><h3>Scoped retrieval</h3><p>Search policy chunks using applicability, publication and effective-context filters.</p></div>
+            <div class="card"><span class="step">3</span><h3>Bounded model call</h3><p>Supply only the agreed question, required facts and relevant evidence.</p></div>
+            <div class="card"><span class="step">4</span><h3>Verify citations</h3><p>Validate response shape and trace every reference to an actual source.</p></div>
+            <div class="card gold"><span class="step">5</span><h3>Return to the core</h3><p>Status, assessment, reason and evidence through the knowledge dispatcher.</p></div>
+          </div>
+          <div class="takeaway"><strong>No support is not approval.</strong> Missing, conflicting or stale evidence routes to review. Technical failures surface explicitly; no invented citations or success-shaped fallback.</div>
+          <p class="footnote">To integrate: approved corpus, a business-confirmed contextual rule, selected model access and expected outcomes. Checklist retrieval is live; this policy/model path is not yet implemented.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Document Intelligence integration">
+      <article class="paper" aria-labelledby="title-7">
+        <header class="slide-head"><div class="eyebrow">DOCUMENT INTELLIGENCE</div><h2 id="title-7">Replace prepared JSON<br><em>with traceable document facts.</em></h2><p class="subtitle">Add an extraction adapter before case construction. Preserve application values and the existing validation semantics.</p></header>
+        <div class="slide-content">
+          <div class="grid cols-4">
+            <div class="card"><span class="step">1</span><h3>Approve samples</h3><p>Linked synthetic or approved redacted documents, with expected field values.</p></div>
+            <div class="card"><span class="step">2</span><h3>Extract fields</h3><p>Evaluate the simplest suitable approach for agreed identity and entity-proof documents.</p></div>
+            <div class="card"><span class="step">3</span><h3>Map the contract</h3><p>Emit the existing document paths plus source document, page and confidence.</p></div>
+            <div class="card gold"><span class="step">4</span><h3>Measure quality</h3><p>Compare with human-verified values. Expose missing or uncertain evidence.</p></div>
+          </div>
+          <div class="grid cols-2">
+            <div class="card soft compact"><h3>Extraction is not approval</h3><p>Human declarations and exception approvals must come from the trusted workflow, not an OCR-detected phrase.</p></div>
+            <div class="card gold compact"><h3>Current evidence is prepared</h3><p>The demo uses synthetic document facts. Live OCR and an extraction-accuracy benchmark remain to be integrated.</p></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Reusable architecture and contracts">
+      <article class="paper" aria-labelledby="title-8">
+        <header class="slide-head"><div class="eyebrow">REUSABLE ARCHITECTURE</div><h2 id="title-8">Keep application mappings out<br><em>of the common engines.</em></h2><p class="subtitle">Reuse the existing dispatcher and operators across applications. Add source, extraction and knowledge adapters at the boundaries.</p></header>
+        <div class="slide-content">
+          <div class="split">
+            <div class="contract">
+              <div class="contract-row"><h3>Application facts</h3><p>Map source/API fields explicitly. Retain the source values and case binding.</p></div>
+              <div class="contract-row"><h3>Document facts</h3><p>Keep extracted values, document/page and uncertainty separate from application facts.</p></div>
+              <div class="contract-row"><h3>Trusted workflow facts</h3><p>Verify approval authority, case scope and exception eligibility without erasing the original mismatch.</p></div>
+            </div>
+            <div class="card soft compact">
+              <h3>Controls before expanding coverage</h3>
+              <ul class="feature-list"><li>Agree canonical paths and validate supported operators.</li><li>Ensure aggregation handles every supported outcome.</li><li>Reject empty required evidence explicitly.</li><li>Confirm policy actions, reference ownership and trusted approvals.</li></ul>
+              <p class="small">Use a second approved synthetic business scenario to demonstrate reuse. Customer-specific implementation findings are not part of this public documentation.</p>
+            </div>
+          </div>
+          <div class="takeaway">Adding supported rule configuration should not require new engine logic. A genuinely new operator, source contract or AI capability still requires implementation and tests.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="frame" data-title="Integration handoff and completion">
+      <article class="paper" aria-labelledby="title-9">
+        <header class="slide-head"><div class="eyebrow">INTEGRATION HANDOFF</div><h2 id="title-9">Complete the AI connections.<br><em>Preserve the working core.</em></h2><p class="subtitle">Use the approved local prototype as the baseline. This site supplies the integration documentation; implementation bundles and business-rule records remain private.</p></header>
+        <div class="slide-content">
+          <div class="grid cols-3">
+            <div class="card"><span class="tag live">DOCUMENTED HERE</span><h3>Search integration</h3><ul class="feature-list"><li>Index schema and placeholder query templates</li><li>Portal and local connection steps</li><li>Backend contract and verification plan</li></ul></div>
+            <div class="card gold"><span class="tag next">POLICY RAG INPUTS</span><h3>Approve the knowledge slice</h3><ul class="feature-list"><li>One contextual rule and expected outcomes</li><li>Applicable versioned policy/SOP sources</li><li>Approved Search/model access and citation checks</li></ul></div>
+            <div class="card gold"><span class="tag next">EXTRACTION INPUTS</span><h3>Approve the document slice</h3><ul class="feature-list"><li>Linked redacted/synthetic samples</li><li>Human-verified expected field values</li><li>Document scope and agreed review thresholds</li></ul></div>
+          </div>
+          <div class="actions"><a class="action primary" href="azure-ai-search-portal-guide.html" target="_blank" rel="noopener">Integration guide and schema templates</a><a class="action" href="index.html">Shareable overview</a></div>
+          <p class="footnote">Business acceptance, live contracts, secure hosting and production approval are separate gates. The demo does not approve an account.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide controls">
+    <button id="previous" type="button" aria-label="Previous slide" title="Previous slide (Left arrow)" disabled>&larr;</button>
+    <button id="counter" class="counter" type="button" aria-label="Slide 1 of 9. Open slide overview" title="Open slide overview">1 / 9</button>
+    <button id="next" type="button" aria-label="Next slide" title="Next slide (Right arrow)">&rarr;</button>
+    <span class="control-separator" aria-hidden="true"></span>
+    <button id="overview" type="button" aria-label="Slide overview" aria-pressed="false" title="Slide overview (O)">&#9638;<span class="button-label"> Slides</span></button>
+    <button id="fullscreen" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen (F)">&#9974;</button>
+    <button id="print" type="button" aria-label="Print or save as PDF" title="Print or save all slides as PDF (P)">&#9113;<span class="button-label"> PDF</span></button>
+  </nav>
+  <p class="key-hint" aria-hidden="true">ARROWS navigate / O overview / F full screen / P PDF</p>
+  <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="toast">Enable JavaScript for slide navigation. Browser Print includes all nine slides.</p></noscript>
+  <script>
+    (() => {
+      "use strict";
+      const deck = document.getElementById("deck");
+      const frames = Array.from(deck.querySelectorAll(".frame"));
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      const counter = document.getElementById("counter");
+      const overview = document.getElementById("overview");
+      const fullscreen = document.getElementById("fullscreen");
+      const progress = document.getElementById("progress");
+      const announcement = document.getElementById("announcement");
+      const toast = document.getElementById("toast");
+      let current = 0;
+      let inOverview = false;
+      let resizePending = false;
+      let toastTimer;
+
+      frames.forEach((frame, index) => {
+        frame.id = `slide-${index + 1}`;
+        frame.tabIndex = -1;
+        frame.dataset.overviewLabel = `${String(index + 1).padStart(2, "0")} / ${frame.dataset.title}`;
+        const footer = document.createElement("footer");
+        footer.className = "slide-footer";
+        const brand = document.createElement("span");
+        brand.textContent = "SCRUTINY / AZURE AI SEARCH INTEGRATION";
+        const number = document.createElement("span");
+        number.className = "page-index";
+        number.textContent = `${String(index + 1).padStart(2, "0")} / ${frames.length}`;
+        footer.append(brand, number);
+        frame.querySelector(".paper").append(footer);
+      });
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toastTimer = setTimeout(() => { toast.textContent = ""; }, 6500);
+      }
+
+      function fit() {
+        resizePending = false;
+        if (inOverview) {
+          frames.forEach(frame => frame.style.setProperty("--scale", String(Math.min(frame.clientWidth / 1600, frame.clientHeight / 900))));
+        } else {
+          const scale = Math.min(deck.clientWidth / 1600, deck.clientHeight / 900);
+          frames.forEach(frame => frame.style.setProperty("--scale", String(scale)));
+        }
+      }
+
+      function scheduleFit() {
+        if (resizePending) return;
+        resizePending = true;
+        requestAnimationFrame(fit);
+      }
+
+      function render() {
+        deck.classList.toggle("overview", inOverview);
+        deck.setAttribute("aria-label", inOverview ? "Slide overview. Choose a slide." : "Scrutiny integration presentation");
+        frames.forEach((frame, index) => {
+          const active = index === current;
+          frame.classList.toggle("active", active);
+          frame.setAttribute("role", inOverview ? "button" : "group");
+          frame.setAttribute("aria-roledescription", inOverview ? "slide selector" : "slide");
+          frame.setAttribute("aria-label", `${index + 1} of ${frames.length}: ${frame.dataset.title}`);
+          frame.setAttribute("aria-hidden", String(!inOverview && !active));
+          frame.inert = !inOverview && !active;
+          frame.querySelector(".paper").inert = inOverview;
+          frame.tabIndex = inOverview ? 0 : -1;
+          if (inOverview && active) frame.setAttribute("aria-current", "true");
+          else frame.removeAttribute("aria-current");
+        });
+        previous.disabled = current === 0;
+        next.disabled = current === frames.length - 1;
+        counter.textContent = `${current + 1} / ${frames.length}`;
+        counter.setAttribute("aria-label", `Slide ${current + 1} of ${frames.length}. Open slide overview`);
+        overview.setAttribute("aria-pressed", String(inOverview));
+        progress.setAttribute("aria-valuemax", String(frames.length));
+        progress.setAttribute("aria-valuenow", String(current + 1));
+        progress.setAttribute("aria-valuetext", `Slide ${current + 1} of ${frames.length}`);
+        progress.firstElementChild.style.width = `${(current + 1) / frames.length * 100}%`;
+        announcement.textContent = inOverview ? "Slide overview. Choose a slide or press Escape to return." : `Slide ${current + 1} of ${frames.length}. ${frames[current].dataset.title}.`;
+        fit();
+      }
+
+      function goTo(index, options = {}) {
+        current = Math.min(frames.length - 1, Math.max(0, index));
+        if (options.closeOverview) inOverview = false;
+        if (options.writeHash !== false && location.hash !== `#${current + 1}`) history.pushState(null, "", `#${current + 1}`);
+        render();
+        if (options.focus) {
+          frames[current].focus({ preventScroll: true });
+          if (inOverview) frames[current].scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function readHash() {
+        const match = /^#([1-9]\d*)$/.exec(location.hash);
+        const number = match ? Number(match[1]) : 1;
+        if ((location.hash && !match) || number > frames.length || !Number.isSafeInteger(number)) {
+          notify("That slide link is unavailable. Showing slide 1.");
+          history.replaceState(null, "", "#1");
+          goTo(0, { writeHash: false });
+          return;
+        }
+        if (!location.hash) history.replaceState(null, "", "#1");
+        goTo(number - 1, { writeHash: false });
+      }
+
+      function toggleOverview(force) {
+        inOverview = typeof force === "boolean" ? force : !inOverview;
+        render();
+        requestAnimationFrame(() => {
+          frames[current].focus({ preventScroll: true });
+          if (inOverview) frames[current].scrollIntoView({ block: "nearest" });
+        });
+      }
+
+      async function toggleFullscreen() {
+        if (!document.fullscreenEnabled) {
+          notify("Full screen is unavailable here. Use your browser's full-screen command instead.");
+          return;
+        }
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch (error) {
+          console.error("Could not change presentation full-screen mode.", error);
+          notify("Could not change full-screen mode. Use your browser's full-screen command instead.");
+        }
+      }
+
+      previous.addEventListener("click", () => goTo(current - 1));
+      next.addEventListener("click", () => goTo(current + 1));
+      overview.addEventListener("click", () => toggleOverview());
+      counter.addEventListener("click", () => toggleOverview());
+      fullscreen.addEventListener("click", toggleFullscreen);
+      document.getElementById("print").addEventListener("click", () => window.print());
+      document.addEventListener("fullscreenchange", () => {
+        fullscreen.setAttribute("aria-pressed", String(Boolean(document.fullscreenElement)));
+        scheduleFit();
+      });
+      deck.addEventListener("click", event => {
+        if (!inOverview) return;
+        const frame = event.target.closest(".frame");
+        if (frame) goTo(frames.indexOf(frame), { closeOverview: true, focus: true });
+      });
+      document.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.target.closest("input, select, textarea, [contenteditable='true']")) return;
+        if ((event.key === " " || event.key === "Enter") && event.target.closest("a, button")) return;
+        if (inOverview && (event.key === "Enter" || event.key === " ")) {
+          const frame = event.target.closest(".frame");
+          if (frame) {
+            event.preventDefault();
+            goTo(frames.indexOf(frame), { closeOverview: true, focus: true });
+          }
+          return;
+        }
+        const key = event.key.toLowerCase();
+        if (["arrowright", "arrowdown", "pagedown", " ", "arrowleft", "arrowup", "pageup", "home", "end", "o", "f", "p"].includes(key) || (key === "escape" && inOverview)) event.preventDefault();
+        if (["arrowright", "arrowdown", "pagedown"].includes(key) || (key === " " && !event.shiftKey)) goTo(current + 1, { focus: true });
+        else if (["arrowleft", "arrowup", "pageup"].includes(key) || (key === " " && event.shiftKey)) goTo(current - 1, { focus: true });
+        else if (key === "home") goTo(0, { focus: true });
+        else if (key === "end") goTo(frames.length - 1, { focus: true });
+        else if (key === "o") toggleOverview();
+        else if (key === "escape" && inOverview) toggleOverview(false);
+        else if (key === "f") toggleFullscreen();
+        else if (key === "p") window.print();
+      });
+      window.addEventListener("hashchange", readHash);
+      window.addEventListener("popstate", readHash);
+      window.addEventListener("resize", scheduleFit);
+      new ResizeObserver(scheduleFit).observe(deck);
+      readHash();
+    })();
+  </script>
+</body>
+</html>

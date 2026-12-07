@@ -1,0 +1,8 @@
+{
+  "search": "*",
+  "count": true,
+  "filter": "application_id eq 'YOUR_APPLICATION' and product eq 'YOUR_PRODUCT' and constitution eq 'YOUR_CONSTITUTION' and screen eq 'YOUR_SCREEN' and demo_version eq 'v1' and publication_state eq 'published_demo'",
+  "orderby": "sequence asc, rule_id asc",
+  "select": "id,rule_id,demo_version,title,rule_spec,spec_sha256",
+  "top": 1000
+}

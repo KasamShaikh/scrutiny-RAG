@@ -1,0 +1,15 @@
+*.zip
+*.py
+*.pyc
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.avif
+*.xlsx
+.env*
+settings.local.json
+rule-documents.json
+Documents/
+__pycache__/

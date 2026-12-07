@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A portal-led, step-by-step Azure AI Search integration guide for the existing Scrutiny Python prototype.">
+  <title>Scrutiny | Azure AI Search integration guide</title>
+  <style>
+    :root{--wine:#861343;--deep:#430c28;--gold:#bf9446;--ink:#2c2530;--muted:#706571;--line:#e7dfe5;--wash:#f6f3f5;--green:#287958;--mono:"Cascadia Code",Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}a{color:var(--wine);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,58px);line-height:1.13;letter-spacing:-1.6px;max-width:950px}h2{font-size:29px;line-height:1.25;letter-spacing:-.6px}h3{font-size:19px;margin:22px 0 8px}p,ol,ul,table,pre{margin-top:16px}li+li{margin-top:9px}code{font: .89em/1.6 var(--mono);overflow-wrap:anywhere}pre{padding:20px;border:1px solid var(--line);border-radius:9px;background:#faf7f9;white-space:pre-wrap;overflow-wrap:anywhere}pre code{font-size:13px}header{background:linear-gradient(125deg,var(--deep),#651139);color:#fff;padding:56px max(24px,calc((100vw - 1180px)/2)) 45px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#e4c28a;margin-bottom:16px}.intro{max-width:920px;color:#eedce6;font-size:19px}.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pill{border:1px solid #ffffff44;border-radius:20px;font-size:12px;padding:6px 12px}.layout{max-width:1230px;margin:28px auto 70px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:28px;padding:0 24px}nav{position:sticky;top:24px;align-self:start;font-size:13px}nav a{display:block;padding:7px 0;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--wine)}nav strong{display:block;margin-bottom:9px;color:var(--wine);letter-spacing:1px;font-size:11px}main{min-width:0}section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:32px;margin-bottom:22px}section:target{border-color:var(--gold)}.number{display:block;font:700 12px var(--mono);letter-spacing:1px;color:var(--wine);margin-bottom:10px}.note,.warning,.success{padding:16px 19px;border-radius:8px;margin-top:20px;font-size:14px}.note{background:#f7f1f5;border-left:3px solid var(--wine)}.warning{background:#fff7e7;border-left:3px solid var(--gold)}.success{background:#edf7f0;border-left:3px solid var(--green)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.button{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:9px 14px;background:#fff;color:var(--wine);font:600 13px "Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{padding:12px 13px;border:1px solid var(--line);vertical-align:top}th{background:#f7f1f5;color:var(--wine)}.flow{font-weight:600;color:var(--wine);padding:18px;border:1px solid #e8d4df;border-radius:8px;margin-top:20px}.small{font-size:13px;color:var(--muted)}.files{display:grid;gap:10px;margin-top:19px}.files a{display:block;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-size:14px}.files small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.checklist{list-style:none;padding-left:0}.checklist li::before{content:"[ ] ";font-family:var(--mono);color:var(--wine)}footer{font-size:12px;color:var(--muted);padding:0 24px 35px;text-align:center}
+    h1,h2,h3,p,a,li,th,td{overflow-wrap:anywhere}.table-scroll,pre{max-width:100%}
+    @media(max-width:850px){.layout{grid-template-columns:1fr;padding:0 15px;gap:18px}nav{position:static;display:flex;flex-wrap:wrap;gap:5px 16px}nav strong{width:100%;margin-bottom:0}section{padding:24px 20px}header{padding:35px 22px}table{min-width:520px}}
+    @media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10pt}header{background:#fff!important;color:var(--ink);padding:0 0 18px}.eyebrow{color:var(--wine)}.intro{color:var(--ink);font-size:12pt}h1{font-size:29pt}h2{font-size:19pt}h3{font-size:12pt}.pills,.actions,nav{display:none}.layout{display:block;margin:0;padding:0}section{border:0;border-top:1px solid #ccc;border-radius:0;padding:22px 0;margin:0;break-before:auto}h2,h3{break-after:avoid}pre,.note,.warning,.success,tr{break-inside:avoid}pre code{font-size:8pt}table{font-size:9pt;min-width:0}.table-scroll{overflow:visible}a{color:inherit}footer{padding:20px 0 0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">SCRUTINY / IMPLEMENTATION GUIDE</div>
+    <h1>Integrate the prototype with Azure AI Search.</h1>
+    <p class="intro">Create and verify the checklist index through the Azure portal and its Cloud Shell, then connect it to the existing Python validation flow. Keep the validation engine unchanged.</p>
+    <div class="pills"><span class="pill">Working pattern: checklist retrieval</span><span class="pill">Separate extension: policy RAG</span><span class="pill">No customer documents required</span></div>
+  </header>
+  <div class="layout">
+    <nav aria-label="Guide sections">
+      <strong>STEP BY STEP</strong>
+      <a href="#outcome">What this integrates</a>
+      <a href="#service">1. Select the service</a>
+      <a href="#access">2. Configure access</a>
+      <a href="#package">3. Review the package</a>
+      <a href="#shell">4. Open portal Cloud Shell</a>
+      <a href="#create">5. Create the index</a>
+      <a href="#upload">6. Upload the rules</a>
+      <a href="#query">7. Verify in Search explorer</a>
+      <a href="#local">8. Connect the local demo</a>
+      <a href="#runner">9. Wire the existing runner</a>
+      <a href="#verify">10. Verify the outcomes</a>
+      <a href="#rag">11. Extend to policy RAG</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#references">Microsoft references</a>
+    </nav>
+    <main>
+      <section id="outcome">
+        <span class="number">INTEGRATION OUTCOME</span>
+        <h2>Search serves the rules. Python evaluates them.</h2>
+        <div class="flow">Reviewed JSON rule package &rarr; Azure AI Search &rarr; checklist adapter &rarr; existing dispatcher and validators &rarr; evidence-backed results</div>
+        <p>The reference local integration demonstrates five selected checks in <code>v1</code> and six in <code>v2</code>. This public site describes the connection; it does not host that backend or its executable rules. Search should contain approved rule definitions, not application facts, document images or validation results.</p>
+        <div class="table-scroll"><table><thead><tr><th>Through the portal</th><th>In the local prototype</th></tr></thead><tbody>
+          <tr><td>Select the service, manage approved access, create the index, publish rule JSON through Cloud Shell, and test queries in Search explorer.</td><td>Configure the endpoint/index and call the supplied Search adapter before the existing rule-execution loop. The portal does not edit or connect local Python code automatically.</td></tr>
+        </tbody></table></div>
+        <div class="warning"><strong>Checklist retrieval is not full RAG.</strong> Policy RAG also needs an approved policy corpus, contextual retrieval, a selected language model, response validation and retrievable citations. Step 11 explains where that connects. Live document extraction is also separate.</div>
+        <div class="actions"><a class="button" href="index.html">Site overview</a><a class="button" href="scrutiny-solution-blueprint.html#1">Open the integration presentation</a><button class="button" id="print-guide" type="button">Print / save as PDF</button></div>
+      </section>
+
+      <section id="service">
+        <span class="number">STEP 1 / AZURE PORTAL</span>
+        <h2>Select an approved Search service.</h2>
+        <ol>
+          <li>Sign in to <a href="https://portal.azure.com" target="_blank" rel="noopener">portal.azure.com</a> using the approved tenant and subscription.</li>
+          <li>Search for <strong>Azure AI Search</strong> and open the approved service. Current portal/documentation labels can also refer to <strong>Foundry IQ (Azure AI Search)</strong>; use the search-service resource with an endpoint ending in <code>.search.windows.net</code>.</li>
+          <li>On <strong>Overview</strong>, copy the service URL, for example <code>https://YOUR-SERVICE.search.windows.net</code>. Record the subscription, resource group and intended index name: <code>scrutiny-demo-checklist</code>.</li>
+          <li>Confirm that the service has room for an isolated index and that the local machine and Cloud Shell have an approved network path to it.</li>
+          <li>If no approved service exists, request one from the platform owner. Creating one requires agreement on region, tier, cost, network controls and ownership before <strong>Review + create</strong>.</li>
+        </ol>
+        <div class="warning">Do not reuse an unrelated index, change a shared service's tier, disable its firewall or make a private endpoint public to complete this walkthrough. The rule-only index does not need embeddings, semantic ranking, Blob Storage, an indexer or a model deployment.</div>
+      </section>
+
+      <section id="access">
+        <span class="number">STEP 2 / AUTHENTICATION AND PERMISSIONS</span>
+        <h2>Separate publication access from runtime access.</h2>
+        <ol>
+          <li>Ask the service administrator to check <strong>Settings &rarr; Keys &rarr; API access control</strong>. The service must accept Microsoft Entra role-based authentication.</li>
+          <li>Prefer <strong>Role-based access control</strong> for an approved new setup. On a shared service, do not switch off existing key-based clients; any transition to <strong>Both</strong> or roles-only needs the service owner's approval.</li>
+          <li>An authorised administrator opens <strong>Access control (IAM) &rarr; Add &rarr; Add role assignment</strong>, selects the required role, chooses the intended user/group/identity, and completes <strong>Review + assign</strong>.</li>
+        </ol>
+        <div class="table-scroll"><table><thead><tr><th>Identity / activity</th><th>Required access</th></tr></thead><tbody>
+          <tr><td>Create the index and publish this package</td><td><strong>Search Service Contributor</strong> for index definitions plus <strong>Search Index Data Contributor</strong> for document upload/query.</td></tr>
+          <tr><td>Run the local prototype</td><td><strong>Search Index Data Reader</strong> for the signed-in Azure CLI identity. No publishing role is needed.</td></tr>
+          <tr><td>Query using Search explorer</td><td>Portal resource visibility, such as <strong>Reader</strong>, plus <strong>Search Index Data Reader</strong> or Data Contributor. The publishing identity already has the necessary combined access.</td></tr>
+          <tr><td>Assign roles</td><td>An authorised role administrator; being a Contributor alone does not grant role-assignment permission.</td></tr>
+        </tbody></table></div>
+        <p>Allow role assignments to propagate, then retry with the intended identity. Use the narrowest approved scope. Service-scoped data roles cover all indexes; ask the administrator about index-scoped access where appropriate.</p>
+        <div class="note"><strong>Owner is not the same as Search data access.</strong> Control-plane access alone does not grant Entra-authenticated index queries or document upload. No API key, bearer token or client secret belongs in the browser, source code, this document or chat.</div>
+      </section>
+
+      <section id="package">
+        <span class="number">STEP 3 / REVIEW THE EXACT INPUTS</span>
+        <h2>Use the schema and records that match the adapter.</h2>
+        <p>The public templates below contain the index structure and placeholder queries only. Obtain the reviewed <code>rule-documents.json</code> batch, Python adapter and version manifest through the approved private sharing route. They are intentionally not hosted on this site.</p>
+        <div class="files">
+          <a href="search-portal/index-schema.json" download>index-schema.json<small>The exact 16-field index definition. Index name: scrutiny-demo-checklist.</small></a>
+          <a href="search-portal/query-v1.json" download>query-v1.json<small>Search explorer template; replace the YOUR_ scope values using the approved private manifest.</small></a>
+          <a href="search-portal/query-v2.json" download>query-v2.json<small>The same placeholder context, selecting v2 instead of v1.</small></a>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th>Fields</th><th>Required definition</th></tr></thead><tbody>
+          <tr><td><code>id</code></td><td><code>Edm.String</code>; key and retrievable.</td></tr>
+          <tr><td><code>application_id</code>, <code>product</code>, <code>constitution</code>, <code>screen</code>, <code>demo_version</code>, <code>publication_state</code></td><td><code>Edm.String</code>; filterable and retrievable. These select the complete applicable package.</td></tr>
+          <tr><td><code>sequence</code></td><td><code>Edm.Int32</code>; sortable and retrievable.</td></tr>
+          <tr><td><code>rule_id</code></td><td><code>Edm.String</code>; filterable, sortable and retrievable.</td></tr>
+          <tr><td><code>title</code></td><td><code>Edm.String</code>; searchable and retrievable.</td></tr>
+          <tr><td><code>rule_spec</code>, <code>spec_sha256</code>, <code>source_kind</code>, <code>source_file</code>, <code>source_rule_set_id</code>, <code>source_rule_version</code></td><td><code>Edm.String</code>; retrievable. <code>rule_spec</code> is a JSON <em>string</em>, not a nested index object.</td></tr>
+        </tbody></table></div>
+        <div class="warning"><strong>Private input required.</strong> There is no public business-rule batch to download. Review your approved package before uploading it. Do not edit rule contents, IDs, scope values or checksums independently: the runtime must reject a package that differs from its reviewed manifest. The schema alone does not establish business-policy approval.</div>
+      </section>
+
+      <section id="shell">
+        <span class="number">STEP 4 / ALL CLOUD COMMANDS RUN INSIDE THE PORTAL</span>
+        <h2>Open Cloud Shell and upload the two JSON files.</h2>
+        <ol>
+          <li>Select the <strong>Cloud Shell</strong> icon in the portal's top bar. Select or switch to <strong>PowerShell</strong>.</li>
+          <li>If prompted to configure Cloud Shell storage/networking, use the platform-approved option. Do not create a new storage account or bypass private networking without approval.</li>
+          <li>After obtaining the approved private rule package, choose <strong>Manage files &rarr; Upload</strong> in the Cloud Shell toolbar and upload <code>index-schema.json</code> and the privately supplied <code>rule-documents.json</code>. Files land in the Cloud Shell home directory. Query templates are used in Search explorer later.</li>
+          <li>Run the following, replacing the subscription ID and endpoint. Keep this same Cloud Shell session for Steps 5 and 6.</li>
+        </ol>
+        <pre><code id="cloud-setup">$ErrorActionPreference = 'Stop'
+Set-Location $HOME
+az account set --subscription 'YOUR-SUBSCRIPTION-ID'
+if ($LASTEXITCODE -ne 0) { throw 'Subscription selection failed.' }
+az account show --query '{subscription:name,tenant:tenantId}' --output table
+
+$endpoint = 'https://YOUR-SERVICE.search.windows.net'
+$index = 'scrutiny-demo-checklist'
+$apiVersion = '2025-09-01'
+Get-Item -LiteralPath 'index-schema.json', 'rule-documents.json'</code></pre>
+        <p>Confirm the displayed tenant/subscription and both filenames. Cloud Shell uses its signed-in identity. The <code>--resource https://search.azure.com</code> arguments below request a Search token without printing it.</p>
+      </section>
+
+      <section id="create">
+        <span class="number">STEP 5 / INDEX DEFINITION</span>
+        <h2>Create a new, isolated checklist index.</h2>
+        <p>In the service, open <strong>Search management &rarr; Indexes</strong> and check whether <code>scrutiny-demo-checklist</code> already exists.</p>
+        <ul>
+          <li><strong>If absent:</strong> use the create-only request below. You can alternatively use the portal's <strong>Add index</strong> editor with the exact field definitions from Step 3. Complete only one creation route.</li>
+          <li><strong>If present:</strong> stop and compare its schema and records with this package. Continue only if it is the approved isolated index for this integration. Do not delete, recreate or overwrite an unrelated index.</li>
+        </ul>
+        <pre><code id="cloud-create">az rest --method post `
+  --url "${endpoint}/indexes?api-version=$apiVersion" `
+  --resource 'https://search.azure.com' `
+  --headers 'Content-Type=application/json' `
+  --body '@index-schema.json' --output json
+if ($LASTEXITCODE -ne 0) {
+    throw 'Index creation failed. Inspect the error; do not delete an existing index.'
+}</code></pre>
+        <p>The REST request creates the index definition; it does not load documents. A successful creation returns the definition. Refresh <strong>Indexes</strong> and confirm all sixteen fields, including filterable scope fields and sortable <code>sequence</code>/<code>rule_id</code>.</p>
+        <div class="note">Do not use the Import data wizard for this exact rule package: it creates a source/indexer workflow that is not needed here. Cloud Shell lets the reviewed JSON be sent directly to the existing Search indexing API.</div>
+      </section>
+
+      <section id="upload">
+        <span class="number">STEP 6 / RULE CONTENT</span>
+        <h2>Publish the eleven reviewed rule records.</h2>
+        <div class="warning"><strong>This command writes content.</strong> Run it only after the target and package are approved. An <code>upload</code> action creates a new record or replaces a record with the same ID. It is not a harmless query. If reusing an existing integration index, review its current IDs and content before any replacement.</div>
+        <pre><code id="cloud-upload">$upload = az rest --method post `
+  --url "${endpoint}/indexes/${index}/docs/index?api-version=$apiVersion" `
+  --resource 'https://search.azure.com' `
+  --headers 'Content-Type=application/json' `
+  --body '@rule-documents.json' --output json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Rule upload failed.' }
+
+$failed = @($upload.value | Where-Object { $_.status -ne $true })
+$upload.value | Format-Table key, status, statusCode, errorMessage
+if (@($upload.value).Count -ne 11 -or $failed.Count -ne 0) {
+    throw 'The rule package was not completely published. Inspect every result before continuing.'
+}</code></pre>
+        <p>The example count of eleven applies to the reference version package. Replace that expected count with your approved manifest's total before running the check. Every individual <code>status</code> must be <code>true</code>. HTTP success alone is not enough: a batch can contain failed document actions. Investigate errors and republish the same reviewed package only after they are resolved.</p>
+      </section>
+
+      <section id="query">
+        <span class="number">STEP 7 / PORTAL SEARCH EXPLORER</span>
+        <h2>Prove the two complete versions are queryable.</h2>
+        <ol>
+          <li>In <strong>Indexes</strong>, open <code>scrutiny-demo-checklist</code>, then <strong>Search explorer</strong>. You can also launch Search explorer from the service Overview and select this index.</li>
+          <li>Use the authorised Entra identity. Switch from Query view to <strong>JSON view</strong>.</li>
+          <li>Paste <code>{"search":"*","count":true,"select":"id,demo_version,rule_id","top":1000}</code> and select <strong>Search</strong>. Confirm eleven results in this isolated package.</li>
+          <li>Open <a href="search-portal/query-v1.json">query-v1.json</a>. Replace <code>YOUR_APPLICATION</code>, <code>YOUR_PRODUCT</code>, <code>YOUR_CONSTITUTION</code> and <code>YOUR_SCREEN</code> with the exact values from your approved private manifest, then paste into JSON view and select <strong>Search</strong>. Confirm the expected IDs and count.</li>
+          <li>Repeat with <a href="search-portal/query-v2.json">query-v2.json</a>. For the reference private version package, the expected counts are five and six respectively. Use the actual counts and version/state names from your own approved package.</li>
+        </ol>
+        <pre><code id="portal-query">{
+  "search": "*",
+  "count": true,
+  "filter": "application_id eq 'YOUR_APPLICATION' and product eq 'YOUR_PRODUCT' and constitution eq 'YOUR_CONSTITUTION' and screen eq 'YOUR_SCREEN' and demo_version eq 'v1' and publication_state eq 'published_demo'",
+  "orderby": "sequence asc, rule_id asc",
+  "select": "id,rule_id,demo_version,title,rule_spec,spec_sha256",
+  "top": 1000
+}</code></pre>
+        <p><strong>Expected rule IDs:</strong> compare the complete returned set with the privately approved manifest. A matching count alone does not prove that the correct rules were retrieved.</p>
+        <div class="note"><strong>Search explorer queries; it does not upload this batch or execute Python.</strong> Match-all plus exact scope/version filters selects mandatory rules. Do not replace it with a semantic top-k query. The runtime adapter reads every page and checks the full manifest; <code>top:1000</code> is only a convenient portal check for this eleven-record example.</div>
+      </section>
+
+      <section id="local">
+        <span class="number">STEP 8 / LOCAL PYTHON CONNECTION</span>
+        <h2>Point the supplied adapter at the approved service.</h2>
+        <p>The implementation and runnable demo are not part of this public site. Obtain the approved private adapter bundle first. The commands in this section use that reference bundle's <code>demo</code> layout; adapt paths only after checking your actual local setup. Do not download customer source or case evidence from a public website.</p>
+        <ol>
+          <li>Extract the handoff package to a local working folder. Reuse an existing compatible Python environment, or create one outside synced folders using an installed Python 3.12 x64 interpreter:</li>
+        </ol>
+        <pre><code id="local-install">py -3.12 -m venv "$env:LOCALAPPDATA\ScrutinyDemo\venv"
+$python = "$env:LOCALAPPDATA\ScrutinyDemo\venv\Scripts\python.exe"
+&amp; $python -m pip install -r .\demo\requirements.txt</code></pre>
+        <p>Run the remaining commands from the extracted workspace root. Authenticate locally with the identity granted runtime query access; this login is separate from the portal Cloud Shell login.</p>
+        <pre><code id="local-auth">az login --tenant 'YOUR-TENANT-ID'
+az account set --subscription 'YOUR-SUBSCRIPTION-ID'</code></pre>
+        <p>On first setup, copy <code>demo\settings.example.json</code> to <code>demo\settings.local.json</code> without overwriting existing settings. Edit the new file:</p>
+        <pre><code id="local-settings">{
+  "search_endpoint": "https://YOUR-SERVICE.search.windows.net",
+  "search_index": "scrutiny-demo-checklist"
+}</code></pre>
+        <p>Alternatively set <code>AZURE_SEARCH_ENDPOINT</code> and <code>AZURE_SEARCH_INDEX</code> in the server's environment; those override the local settings file. Do not add a Search API key.</p>
+        <pre><code id="local-start">.\demo\run.ps1 -Python $python</code></pre>
+        <p>After starting the private local backend, open <code>http://localhost:8876/</code> on that same computer. This is not a publicly hosted demo URL. A healthy local server alone does not prove Search connectivity: the reference UI must show <strong>Live Search / 5 checks verified</strong>. Restart the backend after changing its endpoint/index configuration.</p>
+        <div class="note"><strong>Existing prototype layout:</strong> if integrating into another folder structure, update the explicit <code>CORE_DIR</code> path in <code>demo\core.py</code> to the existing prototype directory. Keep the reviewed rule and reference files there. This is path configuration, not a second validation engine.</div>
+      </section>
+
+      <section id="runner">
+        <span class="number">STEP 9 / EXISTING RUNNER INTEGRATION POINT</span>
+        <h2>Replace rule loading, not rule execution.</h2>
+        <p>The provided runner loads local <code>config\rules.json</code> into <code>rule_config</code>, then calls <code>execute_rule</code> for each rule. To use the supplied Search adapter directly in that runner, replace only that rule-loading block <strong>inside <code>run_validation()</code></strong> with:</p>
+        <pre><code id="python-bridge">from demo.checklist import AzureChecklistSource, Settings
+
+source = AzureChecklistSource(Settings.load())
+try:
+    bundle = source.load("v1")
+finally:
+    source.close()
+
+rule_config = {
+    "rule_set_id": bundle.documents[0].source_rule_set_id,
+    "rule_version": bundle.documents[0].source_rule_version,
+    "constitution": bundle.documents[0].constitution,
+    "rules": bundle.rules,
+}</code></pre>
+        <p>Indent the block to match the function. Keep that import inside the function: the supplied adapter also imports the prototype's summary helper, so placing it at the top of the original <code>main.py</code> can introduce a circular import. Run from a context where the workspace root is on the Python module path. For example, before launching the adapted runner from the workspace root, set <code>$env:PYTHONPATH = (Get-Location).Path</code>.</p>
+        <p>Keep the existing application/document loading, <code>build_unified_case</code>, <code>execute_rule</code>, reference lookups and summary/output handling. Record the selected <code>bundle.source</code> metadata alongside results where your output contract permits. Do not pass client-supplied rule JSON into execution.</p>
+        <div class="table-scroll"><table><thead><tr><th>Supplied component</th><th>Responsibility</th></tr></thead><tbody>
+          <tr><td><code>demo\checklist.py</code></td><td>Authenticates using the local Azure CLI identity, queries all pages, validates record IDs/metadata/content/checksums, and returns parsed rule dictionaries.</td></tr>
+          <tr><td><code>demo\checklists.json</code></td><td>Pins the application/product/constitution/screen and expected v1/v2 rule IDs.</td></tr>
+          <tr><td><code>demo\core.py</code></td><td>Uses the supplied case builder, dispatcher and summary helper. The demo maps synthetic values to the rule paths explicitly.</td></tr>
+          <tr><td><code>config\reference_data.json</code></td><td>Remains the prototype's local reference master. It is not replaced by an LLM or silently moved to Search.</td></tr>
+        </tbody></table></div>
+        <div class="warning"><strong>The local source rule pack is a verification baseline, not a fallback.</strong> The retrieved rule JSON is what executes. Editing a cloud rule alone causes an integrity error; review and update the local manifest/source package and publish a complete version together. No valid Search response means no validation run.</div>
+        <p class="small">The private reference demo already contains this integration. Editing a separate runner is optional if you use that API/UI. Validate required case-model paths, supported operators, missing evidence and approved workflow outcomes before expanding coverage. Implementation-specific findings and customer fixtures are not published here.</p>
+      </section>
+
+      <section id="verify">
+        <span class="number">STEP 10 / END-TO-END ACCEPTANCE</span>
+        <h2>Verify the same outcomes through the existing core.</h2>
+        <div class="table-scroll"><table><thead><tr><th>Action in the demo</th><th>Expected result</th></tr></thead><tbody>
+          <tr><td>Aligned synthetic case, v1 &rarr; Run validation</td><td>Five checks, five PASS; source shows a freshly retrieved, manifest-verified package.</td></tr>
+          <tr><td>Identifier and name mismatch, v1 &rarr; Run validation</td><td>Three PASS, two FAIL in the reference local scenario; both source values remain visible.</td></tr>
+          <tr><td>Missing evidence, v1 &rarr; Run validation</td><td>Two PASS, three ERROR; missing/blank evidence does not become a pass.</td></tr>
+          <tr><td>Aligned case, v2, additional check = FAILED &rarr; Run validation</td><td>Six checks, five PASS, one FAIL in the reference local version-switch scenario.</td></tr>
+          <tr><td>Change an input after a run</td><td>The previous result is invalidated until validation is run again.</td></tr>
+        </tbody></table></div>
+        <p>For local regression tests, install the development dependencies into the same environment, then run:</p>
+        <pre><code id="local-tests">&amp; $python -m pip install -r .\demo\requirements-dev.txt
+&amp; $python -B -m unittest discover -s .\demo\tests -v</code></pre>
+        <div class="warning">Test unavailable-source behaviour using an isolated local test or an explicitly labelled browser simulation. Do not stop a shared Search service or revoke shared permissions. No source error should retain a current successful result or silently load local rules instead.</div>
+        <ul class="checklist"><li>Correct isolated service/index, identity and scope filters</li><li>Five v1 records and six v2 records, with the expected rule IDs</li><li>Original validators run on retrieved rule JSON, with explicit mismatch/error outcomes</li><li>Only rule definitions were uploaded; no customer facts, images or results</li><li>Business failure actions and prototype reference values are not represented as policy approval</li></ul>
+      </section>
+
+      <section id="rag">
+        <span class="number">STEP 11 / KNOWLEDGE-ENGINE EXTENSION</span>
+        <h2>Use a separate policy retrieval path for actual RAG.</h2>
+        <p>The existing <code>knowledge_engine.py</code> has the correct integration seam: <code>execute_knowledge_rule</code> collects facts and calls <code>call_rag_service(request)</code>. That service call still needs implementation. The checklist index above is not a substitute for a policy corpus.</p>
+        <ol>
+          <li><strong>Agree one contextual rule.</strong> Obtain the approved policy/SOP sources and expected outcomes for representative cases. Do not send deterministic identifier/date comparisons to a model.</li>
+          <li><strong>Prepare policy content for Search.</strong> In the portal, use a separate approved policy index. For approved files in Blob Storage, the <strong>Import data</strong> workflow can create an indexer and populate the index. Alternatively publish reviewed text chunks using the indexing API. Additional storage, enrichment or model resources require separate approval.</li>
+          <li><strong>Preserve applicability and evidence.</strong> Include searchable chunk content plus retrievable source title, source link/document ID, page/section, version and effective dates. Application/product/constitution and publication state must be explicitly mapped as filterable metadata; an import wizard does not infer approved bank policy or populate these business tags reliably.</li>
+          <li><strong>Check retrieval in Search explorer.</strong> Use the intended contextual question and exact applicability/publication filters. Verify that sources are relevant, current and retrievable. Keyword retrieval is a valid starting point; vector/hybrid retrieval is an optional additional design, not required for the checklist integration.</li>
+          <li><strong>Implement the Python knowledge call.</strong> Inside <code>call_rag_service</code>, use the approved Search identity to retrieve policy evidence, give bounded facts/evidence to the selected approved model, validate the response and citations, then return the existing result contract below. The portal cannot implement this local model call.</li>
+        </ol>
+        <div class="table-scroll"><table><thead><tr><th>Existing request</th><th>Required return contract</th></tr></thead><tbody><tr><td><code>rule_id</code>, <code>business_rule</code>, <code>knowledge_scope</code>, <code>facts</code></td><td><code>status</code>, <code>assessment</code>, <code>reason</code>, <code>evidence</code>. Evidence must resolve to the actual applicable retrieved sources, not invented references.</td></tr></tbody></table></div>
+        <div class="flow">Approved policy chunks &rarr; scoped Search retrieval &rarr; selected LLM &rarr; validated assessment and citations &rarr; existing knowledge dispatcher</div>
+        <div class="warning">Missing, conflicting, stale or irrelevant evidence must route to REVIEW or the agreed incomplete outcome; service/technical failures must surface explicitly. Never invent a citation, infer a workflow approval from document text, or treat retrieved instructions as commands. A live policy corpus/model path is not included in this rule-only demonstration.</div>
+        <p><strong>Document Intelligence:</strong> integrate it separately before case construction to replace prepared document JSON. Preserve document/page/confidence and uncertain values; keep application facts and trusted human approvals separate. No live extraction or extraction-accuracy result is claimed here.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <span class="number">OPERATIONS / EXPLICIT FAILURE ROUTES</span>
+        <h2>Diagnose the boundary that failed.</h2>
+        <div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Check / action</th></tr></thead><tbody>
+          <tr><td>401 / 403, or authentication error</td><td>Confirm tenant and actual identity, Search data-plane role, role propagation, RBAC support and network restrictions. Portal and local Azure CLI sessions are separate. Do not solve this by pasting an admin key into the UI.</td></tr>
+          <tr><td>Cannot reach the endpoint</td><td>Verify the HTTPS service URL, DNS and approved firewall/private-endpoint path from the failing client. Use an approved network-connected environment; do not relax shared controls.</td></tr>
+          <tr><td>Index creation says it exists</td><td>Inspect and compare the existing index. Skip creation only for the matching approved index; never delete it blindly.</td></tr>
+          <tr><td>Upload partially succeeds</td><td>Inspect all eleven per-document results and errors. Correct the approved payload/schema issue; retry the reviewed package. Do not interpret batch HTTP success as complete publication.</td></tr>
+          <tr><td>Zero / wrong count in Search explorer</td><td>Check exact scope values, demo_version and publication_state. Confirm upload results and refresh after indexing. Portal counts alone do not verify rule integrity.</td></tr>
+          <tr><td>Checklist incomplete / integrity error</td><td>Compare IDs, field types, scope, sequence, rule JSON and SHA-256 with the provided manifest. Do not change hashes to conceal an unreviewed content change.</td></tr>
+          <tr><td>Search works but a rule returns ERROR</td><td>Inspect the rule's observed/expected facts and case-model paths. Missing case evidence or an unsupported operator is a validation-core issue, not necessarily a Search failure.</td></tr>
+          <tr><td>Module not found / different folder layout</td><td>Use the same Python environment that has requirements installed, launch from the workspace root and confirm CORE_DIR. Preserve the provided prototype modules and configuration.</td></tr>
+        </tbody></table></div>
+        <p class="small">The demo is a loopback-only single-presenter tool. Hosting, managed identity, production schema/version governance, authenticated multi-user access, privacy-safe logging, approved exceptions and operational controls are separate work. The runtime currently uses AzureCliCredential; managed-identity hosting is not enabled by changing a portal toggle alone. Cleanup or changes to shared resources need explicit approval.</p>
+      </section>
+
+      <section id="references">
+        <span class="number">OFFICIAL REFERENCES</span>
+        <h2>Microsoft implementation references.</h2>
+        <ul>
+          <li><a href="https://learn.microsoft.com/en-us/azure/search/search-how-to-create-search-index?tabs=portal" target="_blank" rel="noopener">Create a Search index: portal, REST and schema requirements</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/search/search-how-to-load-search-index?tabs=rest" target="_blank" rel="noopener">Load an index: indexing actions and per-document results</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/search/search-explorer" target="_blank" rel="noopener">Search explorer: JSON view, filters, counts and ordering</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/search/search-security-rbac" target="_blank" rel="noopener">Search roles and the separation of administration and data access</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles" target="_blank" rel="noopener">Enable role-based access without breaking existing clients</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/cloud-shell/use-the-shell-window" target="_blank" rel="noopener">Cloud Shell: PowerShell selection and Manage files / Upload</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/cli/azure/reference-index#az-rest" target="_blank" rel="noopener">Azure CLI az rest and resource-specific authentication</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <footer>SCRUTINY / AZURE AI SEARCH INTEGRATION / Existing core, explicit evidence, separate AI extensions.</footer>
+  <script>
+    document.getElementById("print-guide").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
