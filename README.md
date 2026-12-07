@@ -10,7 +10,7 @@ https://kasamshaikh.github.io/scrutiny-RAG/
 - [Nine-slide presentation](scrutiny-solution-blueprint.html)
 - [Index schema](search-portal/index-schema.json) and placeholder query templates
 
-The source repository is private; its GitHub Pages site is public. The site requests no indexing, which is not an access-control mechanism.
+The source repository and its GitHub Pages site are public and contain sanitized documentation only. The site requests no indexing, which is not an access-control mechanism.
 
 ## Publication boundary
 
